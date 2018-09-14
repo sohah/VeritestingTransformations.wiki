@@ -5,16 +5,25 @@ We've been implementing a technique called [veritesting](https://users.ece.cmu.e
 But how can we verify that a summary is equivalent to the multi-path region that it substitutes ? This is an important question because, if a summary contains semantics different from the multi-path region that it substitutes, SPF will symbolically execute a program that is different from the subject program. We attempt to answer this question by checking if the summary is equivalent to the multi-path region. 
 
 ## Technique
+###Test Harness
 Our equivalence-checking uses a test harness that looks like this:
 ```Java
-    void testHarness(TestRegionBaseClass v,
-                     int in0) {
+    void testHarness(int in0) {
         int outSPF = SPFWrapper(v, in0);
         int outJR = JRWrapper(v, in0);
         checkEquality(v, outSPF, outJR);
     }
 ```
+The `SPFWrapper` method attempts to run the multi-path region with veritesting turned off. The `JRWRapper` method attempts to run the multi-path region with veritesting turned on. Both `SPFWrapper` and `JRWRapper` run the multi-path region with input `in0` and capture its output. Finally, `checkEquality` compares the outputs for equality. 
 
+### How does the test harness give us equivalence-checking ?
+The test harness is executed with its input parameter `in0` set to be a fresh symbolic variable. The test harness first executes the `SPFWrapper` method. This causes a single path in the multi-path region to be executed with input `in0`. Next, on this same path, the test harness executes the `JRWrapper` method. Execution on this path through `JRWrapper` is forced to continue through branch(es) that satisfy the path condition created earlier by `SPFWrapper`. When execution on this path finishes through `JRWrapper`, the outputs of `SPFWrapper` and `JRWrapper` are compared for equality via `outSPF` and `outJR`. If the outputs are expressed as functions of their inputs, the outputs become symbolic and are compared for equality using the solver. 
+We continue running this test harness symbolically for all execution paths through it. If the outputs of `SPFWrapper` and `JRWrapper` could *not* be made unequal on any execution path through the test harness, then we can conclude that the code in `JRWrapper` is equivalent to the code in `SPFWrapper. 
+
+### How do we avoid veritesting inside the `SPFWrapper ?
+The `SPFWrapper` method calls a method named `NoVeritest` which internally calls a `testFunction` method that contains the region. The `NoVeritest` method is specially named, Java Ranger will avoid veritesting inside any method that is a direct or indirect callee of `NoVeritest`. Java Ranger also doesn't veritest the `NoVeritest` method. 
+
+The `JRWrapper` method directly calls `testFunction` (which contains the region). 
 
 ## How can I write a equivalence-check for a region ?
 
