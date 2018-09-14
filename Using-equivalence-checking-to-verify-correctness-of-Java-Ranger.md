@@ -28,7 +28,7 @@ The `SPFWrapper` method calls a method named `NoVeritest` which internally calls
 
 The `JRWrapper` method directly calls `testFunction` (which contains the region). 
 
-## How can I write a equivalence-check for a region ?
+### How can I write a equivalence-check for a region ?
 1. Create a new class which is a subclass of [`TestRegionBaseClass`](https://github.com/sohah/VeritestingTransformations/blob/master/src/examples/TestRegionBaseClass.java)
 2. Implement the `testFunction` method to execute your multi-path region. `testFunction` must pass its inputs to the multi-path region and return the multi-path region's outputs as its return value. For now, the test harness assumes multi-path regions have a single output. 
 3. Implement a `main` function in your class to create an instance of `TestVeritesting`, and call its `runTest` method with an instance of your class as an argument
