@@ -23,7 +23,7 @@ We continue running this test harness symbolically for all execution paths throu
 
 `SPFWrapper` and `JRWrapper` wrap around the same multi-path region.  But `SPFWrapper` executes the multi-path region with veritesting turned off and `JRWrapper` executes it with veritesting turned on. Hence, if the outputs of `SPFWrapper` and `JRWrapper` could **not** be made unequal on any execution path through the test harness, we conclude that our multi-path region summary is equivalent to the multi-path region. 
 
-### How do we avoid veritesting inside the `SPFWrapper ?
+### How do we avoid veritesting inside the `SPFWrapper` ?
 The `SPFWrapper` method calls a method named `NoVeritest` which internally calls a `testFunction` method that contains the region. The `NoVeritest` method is specially named, Java Ranger will avoid veritesting inside any method that is a direct or indirect callee of `NoVeritest`. Java Ranger also doesn't veritest the `NoVeritest` method. 
 
 The `JRWrapper` method directly calls `testFunction` (which contains the region). 
