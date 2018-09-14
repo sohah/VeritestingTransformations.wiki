@@ -29,10 +29,11 @@ The `SPFWrapper` method calls a method named `NoVeritest` which internally calls
 The `JRWrapper` method directly calls `testFunction` (which contains the region). 
 
 ## How can I write a equivalence-check for a region ?
-1. Create new class which is a subclass of `TestRegionBaseClass`
+1. Create a new class which is a subclass of [`TestRegionBaseClass`](https://github.com/sohah/VeritestingTransformations/blob/master/src/examples/TestRegionBaseClass.java)
 2. Implement the `testFunction` method to execute your multi-path region
 3. Implement a `main` function in your class to create an instance of `TestVeritesting`, and call its `runTest` method with an instance of your class as an argument
-4. Create a jpf configuration file to run your class. It is easiest to simply copy [Simple1.jpf](https://github.com/sohah/VeritestingTransformations/blob/master/src/examples/Simple1.jpf) and change the target to your class name on line 1. Optionally, specify the `veritestRegionExpectedCount` parameter in the jpf configuration to the number of instantiation of regions you expect in your multi-path region. 
+4. 1. Create a jpf configuration file to run your class. It is easiest to simply copy [Simple1.jpf](https://github.com/sohah/VeritestingTransformations/blob/master/src/examples/Simple1.jpf) and change the target to your class name on line 1. 
+   2. Optionally, specify the `veritestRegionExpectedCount` parameter in the jpf configuration to the number of instantiation of regions you expect in your multi-path region. 
 
 ## Related Work
 Our test harness is a simpler implementation of the one presented by [Ramos et al.](https://dl.acm.org/citation.cfm?id=2032360) We've assumed that all side-effects of the region can be captured in the return values of the `SPFWrapper` and `JRWrapper` functions. This simplification saves us the engineering effort of implementing a snapshot-restore mechanism in our test harness. Simultaneously, it allows us to construct a set of regression test cases that contain simple but useful regions. 
