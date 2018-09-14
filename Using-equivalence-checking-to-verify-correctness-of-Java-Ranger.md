@@ -59,5 +59,8 @@ class Simple1 extends TestRegionBaseClass {
 }
 ```
 
+## What is `veritestRegionExpectedCount` ? How should I set a value for it in my equivalence-check ?
+`veritestRegionExpectedCount` should be set to a integer value in the jpf configuration file. It should be set to the number of region instantiations you expect during the equivalence-check. The number of region instantiations will be the number of execution paths through the multi-path region multiplied by the number of regions in the multi-path region. 
+
 ## Related Work
 Our test harness is a simpler implementation of the one presented by [Ramos et al.](https://dl.acm.org/citation.cfm?id=2032360) We've assumed that all side-effects of the region can be captured in the return values of the `SPFWrapper` and `JRWrapper` functions. This simplification saves us the engineering effort of implementing a snapshot-restore mechanism in our test harness. Simultaneously, it allows us to construct a set of regression test cases that contain simple but useful regions. 
