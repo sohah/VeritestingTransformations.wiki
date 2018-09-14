@@ -1,3 +1,12 @@
+- [Description](#description)
+  * [Test Harness](#test-harness)
+  * [How does the test harness give us equivalence-checking ?](#how-does-the-test-harness-give-us-equivalence-checking--)
+  * [How do we avoid veritesting inside the `SPFWrapper` ?](#how-do-we-avoid-veritesting-inside-the--spfwrapper---)
+  * [How can I write a equivalence-check for a region ?](#how-can-i-write-a-equivalence-check-for-a-region--)
+- [What is `veritestRegionExpectedCount` ? How should I set a value for it in my equivalence-check ?](#what-is--veritestregionexpectedcount----how-should-i-set-a-value-for-it-in-my-equivalence-check--)
+- [Related Work](#related-work)
+
+
 We've been implementing a technique called [veritesting](https://users.ece.cmu.edu/~aavgerin/papers/veritesting-icse-2014.pdf) for the [Symbolic Pathfinder](https://github.com/SymbolicPathFinder/jpf-symbc) symbolic execution engine. We've implemented veritesting by
 1. constructing static summaries of multi-path regions 
 2. when SPF runs into a previously-summarized region, it will instantiate and use the region summary instead of executing the multi-path region. 
@@ -59,7 +68,7 @@ class Simple1 extends TestRegionBaseClass {
 }
 ```
 
-## What is `veritestRegionExpectedCount` ? How should I set a value for it in my equivalence-check ?
+### What is `veritestRegionExpectedCount` ? How should I set a value for it in my equivalence-check ?
 `veritestRegionExpectedCount` should be set to a integer value in the jpf configuration file. It should be set to the number of region instantiations you expect during the equivalence-check. The number of region instantiations will be the number of execution paths through the multi-path region multiplied by the number of regions in the multi-path region. 
 
 ## Related Work
