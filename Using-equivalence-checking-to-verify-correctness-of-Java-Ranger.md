@@ -5,7 +5,7 @@ We've been implementing a technique called [veritesting](https://users.ece.cmu.e
 But how can we verify that a summary is equivalent to the multi-path region that it substitutes ? This is an important question because, if a summary contains semantics different from the multi-path region that it substitutes, SPF will symbolically execute a program that is different from the subject program. We attempt to answer this question by checking if the summary is equivalent to the multi-path region. 
 
 ## Technique
-###Test Harness
+### Test Harness
 Our equivalence-checking uses a test harness that looks like this:
 ```Java
     void testHarness(int in0) {
