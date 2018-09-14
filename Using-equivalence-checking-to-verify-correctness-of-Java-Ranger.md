@@ -3,7 +3,7 @@
   * [How does the test harness give us equivalence-checking ?](#how-does-the-test-harness-give-us-equivalence-checking--)
   * [How do we avoid veritesting inside the `SPFWrapper` ?](#how-do-we-avoid-veritesting-inside-the--spfwrapper---)
   * [How can I write a equivalence-check for a region ?](#how-can-i-write-a-equivalence-check-for-a-region--)
-- [What is `veritestRegionExpectedCount` ? How should I set a value for it in my equivalence-check ?](#what-is--veritestregionexpectedcount----how-should-i-set-a-value-for-it-in-my-equivalence-check--)
+  * [What is `veritestRegionExpectedCount` ? How should I set a value for it in my equivalence-check ?](#what-is--veritestregionexpectedcount----how-should-i-set-a-value-for-it-in-my-equivalence-check--)
 - [Related Work](#related-work)
 
 
