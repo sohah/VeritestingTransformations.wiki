@@ -35,5 +35,29 @@ The `JRWrapper` method directly calls `testFunction` (which contains the region)
 4. 1. Create a jpf configuration file to run your class. It is easiest to simply copy [Simple1.jpf](https://github.com/sohah/VeritestingTransformations/blob/master/src/examples/Simple1.jpf) and change the target to your class name on line 1. 
    2. Optionally, specify the `veritestRegionExpectedCount` parameter in the jpf configuration to the number of instantiation of regions you expect in your multi-path region. 
 
+Here's a sample that can be run with the aforementioned [Simple1.jpf](https://github.com/sohah/VeritestingTransformations/blob/master/src/examples/Simple1.jpf).
+```Java
+class Simple1 extends TestRegionBaseClass {
+    int testFunction(int in0, int in1, int in2, int in3, int in4, int in5,
+                     boolean b0, boolean b1, boolean b2, boolean b3, boolean b4, boolean b5) {
+        return simpleRegion(in0);
+    }
+    int simpleRegion(int x) {
+        int count;
+        if (x != 0) {
+            count = 3;
+        } else {
+            count = 4;
+        }
+        return count;
+    }
+    public static void main(String[] args) {
+        TestVeritesting t = new TestVeritesting();
+        Simple1 s = new Simple1();
+        t.runTest(s);
+    }
+}
+```
+
 ## Related Work
 Our test harness is a simpler implementation of the one presented by [Ramos et al.](https://dl.acm.org/citation.cfm?id=2032360) We've assumed that all side-effects of the region can be captured in the return values of the `SPFWrapper` and `JRWrapper` functions. This simplification saves us the engineering effort of implementing a snapshot-restore mechanism in our test harness. Simultaneously, it allows us to construct a set of regression test cases that contain simple but useful regions. 
