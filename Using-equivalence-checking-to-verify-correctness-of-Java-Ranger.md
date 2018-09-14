@@ -18,7 +18,10 @@ The `SPFWrapper` method attempts to run the multi-path region with veritesting t
 
 ### How does the test harness give us equivalence-checking ?
 The test harness is executed with its input parameter `in0` set to be a fresh symbolic variable. The test harness first executes the `SPFWrapper` method. This causes a single path in the multi-path region to be executed with input `in0`. Next, on this same path, the test harness executes the `JRWrapper` method. Execution on this path through `JRWrapper` is forced to continue through branch(es) that satisfy the path condition created earlier by `SPFWrapper`. When execution on this path finishes through `JRWrapper`, the outputs of `SPFWrapper` and `JRWrapper` are compared for equality via `outSPF` and `outJR`. If the outputs are expressed as functions of their inputs, the outputs become symbolic and are compared for equality using the solver. 
-We continue running this test harness symbolically for all execution paths through it. If the outputs of `SPFWrapper` and `JRWrapper` could *not* be made unequal on any execution path through the test harness, then we can conclude that the code in `JRWrapper` is equivalent to the code in `SPFWrapper. 
+
+We continue running this test harness symbolically for all execution paths through it. If the outputs of `SPFWrapper` and `JRWrapper` could **not** be made unequal on any execution path through the test harness, then we can conclude that the code in `JRWrapper` is equivalent to the code in `SPFWrapper`. 
+
+`SPFWrapper` and `JRWrapper` wrap around the same multi-path region.  But `SPFWrapper` executes the multi-path region with veritesting turned off and `JRWrapper` executes it with veritesting turned on. Hence, if the outputs of `SPFWrapper` and `JRWrapper` could **not** be made unequal on any execution path through the test harness, we conclude that our multi-path region summary is equivalent to the multi-path region. 
 
 ### How do we avoid veritesting inside the `SPFWrapper ?
 The `SPFWrapper` method calls a method named `NoVeritest` which internally calls a `testFunction` method that contains the region. The `NoVeritest` method is specially named, Java Ranger will avoid veritesting inside any method that is a direct or indirect callee of `NoVeritest`. Java Ranger also doesn't veritest the `NoVeritest` method. 
